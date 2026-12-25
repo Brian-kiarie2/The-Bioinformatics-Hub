@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Professional bioinformatics services: NGS analysis, RNA-Seq, variant calling, genome assembly, pipelines and consulting.">
+<title>The Bioinformatics Hub | Online Store</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🧬%3C/text%3E%3C/svg%3E">
+<style>
+:root{--primary:#0f766e;--primary-dark:#0d5c56;--accent:#14b8a6;--bg:#f0fdfa;--text:#134e4a;--mint:#5eead4;--danger:#dc2626;--border:#99f6e4;--wa:#0e6e3a;--wa-dark:#0a5a2f;--grey:#475569}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{background:linear-gradient(135deg,var(--primary),#0f4c4a);color:#fff;padding:1.2rem 1.5rem;position:sticky;top:0;z-index:100;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.header-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.logo{font-size:1.5rem;font-weight:700}
+.logo span{color:var(--mint)}
+.cart-btn{background:#fff;color:var(--primary);border:0;padding:.6rem 1.2rem;border-radius:99px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:.5rem}
+.cart-count{background:var(--danger);color:#fff;font-size:.75rem;width:1.4rem;height:1.4rem;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.hero{background:var(--primary);color:#fff;text-align:center;padding:3.5rem 1.5rem}
+.hero h1{font-size:2.4rem;margin-bottom:.5rem}
+.hero p{font-size:1.15rem;max-width:600px;margin:0 auto}
+.container{max-width:1200px;margin:0 auto;padding:2rem 1.5rem}
+.controls{display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:1.8rem}
+.search-box{flex:1;min-width:220px}
+input,select,textarea{font:inherit;border:2px solid var(--border);border-radius:.75rem;background:#fff;padding:.7rem 1rem}
+.search-box input,select{width:100%}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:1.5rem}
+.no-results{grid-column:1/-1;text-align:center;color:var(--grey)}
+.product-card{background:#fff;border-radius:1rem;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.06);display:flex;flex-direction:column}
+.product-img{height:160px;background:linear-gradient(135deg,#ccfbf1,#99f6e4);display:flex;align-items:center;justify-content:center;font-size:3rem}
+.product-body{padding:1.2rem;flex:1;display:flex;flex-direction:column}
+.product-category{font-size:.8rem;color:var(--primary);font-weight:600}
+.product-title{font-size:1.15rem;margin-bottom:.4rem}
+.product-desc{font-size:.9rem;color:var(--grey);flex:1;margin-bottom:1rem}
+.product-price{font-size:1.25rem;font-weight:700;color:var(--primary-dark);margin-bottom:.8rem}
+.product-price small{font-size:.85rem;font-weight:500;color:var(--grey)}
+.add-btn{background:var(--primary);color:#fff;border:0;padding:.7rem;border-radius:.6rem;font-weight:600;cursor:pointer}
+.add-btn:hover{background:var(--primary-dark)}
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:200;display:none}
+.cart-overlay.open{display:block}
+.cart-panel{position:fixed;top:0;right:0;width:100%;max-width:420px;height:100vh;height:100dvh;overflow-y:auto;background:#fff;z-index:210;transform:translateX(100%);visibility:hidden;transition:transform .3s,visibility 0s .3s;display:flex;flex-direction:column}
+.cart-panel.open{transform:none;visibility:visible;transition-delay:0s}
+.cart-header{padding:1.2rem 1.5rem;background:var(--primary);color:#fff;display:flex;justify-content:space-between;align-items:center}
+.close-cart{background:none;border:0;color:#fff;font-size:1.5rem;cursor:pointer}
+.cart-items{flex:1 0 auto;padding:1rem}
+.cart-item{display:flex;gap:1rem;padding:1rem 0;border-bottom:1px solid #e2e8f0}
+.cart-item-title{font-weight:600}
+.cart-item-price{color:var(--primary);font-weight:600}
+.qty-controls{display:flex;align-items:center;gap:.5rem;margin-top:.5rem}
+.qty-btn{width:28px;height:28px;border:1px solid var(--border);background:#fff;border-radius:.4rem;cursor:pointer;font-weight:700}
+.qty-btn:disabled{opacity:.4;cursor:not-allowed}
+.text-btn{background:none;border:0;color:var(--danger);cursor:pointer;font-size:.85rem;margin-top:.5rem}
+.cart-footer{padding:1.2rem 1.5rem;border-top:1px solid #e2e8f0;background:#f8fafc}
+.notes-label{display:block;font-size:.85rem;font-weight:600}
+#orderNotes{width:100%;min-height:64px;resize:vertical;margin-bottom:.8rem;font-size:.9rem}
+.subtotal-row{display:flex;justify-content:space-between;font-size:1.15rem;font-weight:700}
+.delivery-note{font-size:.85rem;color:var(--grey);margin:.6rem 0 1rem}
+.checkout-btn{width:100%;background:var(--wa);color:#fff;border:0;padding:.9rem;border-radius:.7rem;font-size:1.05rem;font-weight:700;cursor:pointer}
+.checkout-btn:hover{background:var(--wa-dark)}
+.checkout-btn:disabled{background:#64748b;cursor:not-allowed}
+.empty-cart{text-align:center;padding:3rem 1rem;color:var(--grey)}
+footer{text-align:center;padding:2rem;color:var(--grey);font-size:.9rem}
+@media (max-width:600px){.hero h1{font-size:1.8rem}.controls{flex-direction:column}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="logo"><span aria-hidden="true">🧬</span> The <span>Bioinformatics Hub</span></div>
+    <button class="cart-btn" id="openCartBtn" aria-haspopup="dialog" aria-controls="cartPanel">
+      <span aria-hidden="true">🛒</span> Cart <span class="cart-count" id="cartCount">0</span>
+      <span class="sr-only">items in basket</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Professional Bioinformatics Services</h1>
+    <p>High-quality analysis, pipelines, and consulting for researchers, labs and biotech teams. Order via WhatsApp.</p>
+  </section>
+  <div class="container">
+    <div class="controls" role="search">
+      <div class="search-box">
+        <label for="searchInput" class="sr-only">Search services</label>
+        <input type="search" id="searchInput" placeholder="Search services..." autocomplete="off">
+      </div>
+      <div>
+        <label for="categoryFilter" class="sr-only">Filter by category</label>
+        <select id="categoryFilter"><option value="all">All Categories</option></select>
+      </div>
+      <div>
+        <label for="priceFilter" class="sr-only">Filter by price</label>
+        <select id="priceFilter">
+          <option value="all">Any Price</option>
+          <option value="0-3000">Under Ksh 3,000</option>
+          <option value="3000-6000">Ksh 3,000 – 6,000</option>
+          <option value="6000+">Over Ksh 6,000</option>
+        </select>
+      </div>
+    </div>
+    <p class="sr-only" id="resultStatus" role="status"></p>
+    <div class="products-grid" id="productsGrid"></div>
+  </div>
+</main>
+
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-panel" id="cartPanel" role="dialog" aria-modal="true" aria-labelledby="cartTitle" inert>
+  <div class="cart-header">
+    <h2 id="cartTitle">Your Basket</h2>
+    <button class="close-cart" id="closeCartBtn" aria-label="Close basket">×</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <label class="notes-label" for="orderNotes">Project details / notes (optional)</label>
+    <textarea id="orderNotes" maxlength="500" placeholder="e.g. organism, sample count, sequencing platform, deadline"></textarea>
+    <div class="subtotal-row"><span>Subtotal</span><span id="subtotal">Ksh 0</span></div>
+    <p class="delivery-note">Any additional charges will be confirmed on WhatsApp.</p>
+    <button class="checkout-btn" id="checkoutBtn" disabled><span aria-hidden="true">📱</span> Order via WhatsApp</button>
+    <button class="text-btn" id="clearBtn">Clear basket</button>
+  </div>
+</aside>
+
+<footer>© <span id="year"></span> The Bioinformatics Hub</footer>
+
+<script>
+const CONFIG = {
+  phone: "254746258749",   // international format, no "+"
+  usdRate: 130,            // approximate KES per USD
+  storeName: "The Bioinformatics Hub",
+  storageKey: "biohub_cart_v1",
+  notesKey: "biohub_notes_v1"
+};
+
+const products = [
+  { id: 1, name: "Basic NGS Quality Control", category: "NGS Analysis", price: 2500, icon: "📊",
+    description: "FastQC + MultiQC report generation and summary for your sequencing runs. Ideal for first-pass assessment." },
+  { id: 2, name: "RNA-Seq Differential Expression", category: "RNA-Seq", price: 5000, icon: "🧬",
+    description: "Complete DESeq2 / edgeR pipeline including alignment, quantification, differential expression and pathway enrichment." },
+  { id: 3, name: "Variant Calling (WGS/WES)", category: "Variant Calling", price: 5000, icon: "🔍",
+    description: "GATK Best Practices pipeline for germline variant calling, annotation with VEP/ANNOVAR and prioritisation report." },
+  { id: 4, name: "De Novo Genome Assembly", category: "Genome Assembly", price: 8500, icon: "🧩",
+    description: "Hybrid assembly using short + long reads, polishing, BUSCO assessment and basic annotation." },
+  { id: 5, name: "Custom Pipeline Development", category: "Pipeline Development", price: 12000, icon: "⚙️",
+    description: "Bespoke Nextflow / Snakemake pipeline tailored to your lab’s workflows, with documentation and training." },
+  { id: 6, name: "1-Hour Bioinformatics Consulting", category: "Consulting", price: 3500, icon: "💬",
+    description: "Video call with a senior bioinformatician to discuss experimental design, troubleshooting or results interpretation." },
+  { id: 7, name: "Protein Preparation", category: "Drug Discovery", price: 1000, icon: "🧫",
+    description: "Protein structure preparation using PDBFixer (ProteinIQ) and ChimeraX." },
+  { id: 8, name: "Structure-Based Drug Design", category: "Drug Discovery", price: 1000, icon: "💊",
+    description: "Structure-based drug design in Pharmit." },
+  { id: 9, name: "Molecular Docking & Redocking Validation", category: "Drug Discovery", price: 1000, icon: "🎯",
+    description: "Docking and redocking validation with AutoDock Vina via Ubuntu and PyRx." },
+  { id: 10, name: "Protein-Ligand Interaction Profiling", category: "Drug Discovery", price: 1000, icon: "🔗",
+    description: "Interaction analysis using PLIP and BIOVIA Discovery Studio Visualizer." },
+  { id: 11, name: "ADMET Profiling", category: "Drug Discovery", price: 1000, icon: "🧪",
+    description: "ADMET prediction with SwissADME, pkCSM, ProTox-3 and ADMETlab 3.0." },
+  { id: 12, name: "Descriptive Statistics", category: "Statistics", price: 1000, icon: "📈",
+    description: "Descriptive statistical analysis in SPSS." },
+  { id: 13, name: "Correlation Analysis", category: "Statistics", price: 1000, icon: "📉",
+    description: "Correlation analysis in R." }
+];
+
+const MAX_QTY = 20;
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString('en-KE');
+const findProduct = id => products.find(p => p.id === Number(id));
+const escapeHTML = s => String(s).replace(/[&<>"']/g, c =>
+  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// Storage can be blocked, so every access is guarded
+const store = {
+  get(key) { try { return localStorage.getItem(key); } catch { return null; } },
+  set(key, val) { try { localStorage.setItem(key, val); } catch {} }
+};
+
+function loadCart() {
+  const clean = {};
+  try {
+    for (const [id, qty] of Object.entries(JSON.parse(store.get(CONFIG.storageKey) || '{}'))) {
+      const q = Math.min(MAX_QTY, Math.floor(Number(qty)));
+      if (findProduct(id) && q > 0) clean[id] = q;
+    }
+  } catch {}
+  return clean;
+}
+let cart = loadCart(); // { productId: quantity }
+
+function renderProducts(list = products) {
+  $('productsGrid').innerHTML = list.length ? list.map(p => `
+    <article class="product-card">
+      <div class="product-img" aria-hidden="true">${escapeHTML(p.icon)}</div>
+      <div class="product-body">
+        <div class="product-category">${escapeHTML(p.category)}</div>
+        <h3 class="product-title">${escapeHTML(p.name)}</h3>
+        <p class="product-desc">${escapeHTML(p.description)}</p>
+        <div class="product-price">Ksh ${fmt(p.price)} <small>(≈ $${Math.round(p.price / CONFIG.usdRate)})</small></div>
+        <button class="add-btn" data-action="add" data-id="${p.id}"
+                aria-label="Add ${escapeHTML(p.name)} to basket">Add to Basket</button>
+      </div>
+    </article>`).join('') : '<p class="no-results">No services match your filters.</p>';
+}
+
+function filterProducts() {
+  const search = $('searchInput').value.trim().toLowerCase();
+  const cat = $('categoryFilter').value;
+  const price = $('priceFilter').value;
+  const inRange = n => price === 'all' ||
+    (price === '0-3000' && n < 3000) ||
+    (price === '3000-6000' && n >= 3000 && n <= 6000) ||
+    (price === '6000+' && n > 6000);
+  const list = products.filter(p =>
+    `${p.name} ${p.description} ${p.category}`.toLowerCase().includes(search) &&
+    (cat === 'all' || p.category === cat) && inRange(p.price));
+  renderProducts(list);
+  $('resultStatus').textContent = `${list.length} service${list.length === 1 ? '' : 's'} found`;
+}
+
+function updateCartUI() {
+  store.set(CONFIG.storageKey, JSON.stringify(cart));
+  const count = Object.values(cart).reduce((a, b) => a + b, 0);
+  $('cartCount').textContent = count;
+  $('checkoutBtn').disabled = count === 0;
+  $('clearBtn').hidden = count === 0;
+
+  let subtotal = 0;
+  $('cartItems').innerHTML = Object.entries(cart).map(([id, qty]) => {
+    const p = findProduct(id);
+    const name = escapeHTML(p.name);
+    subtotal += p.price * qty;
+    return `
+      <div class="cart-item">
+        <div aria-hidden="true">${escapeHTML(p.icon)}</div>
+        <div>
+          <div class="cart-item-title">${name}</div>
+          <div class="cart-item-price">Ksh ${fmt(p.price)} × ${qty} = Ksh ${fmt(p.price * qty)}</div>
+          <div class="qty-controls">
+            <button class="qty-btn" data-action="dec" data-id="${id}" aria-label="Decrease quantity of ${name}">−</button>
+            <span>${qty}</span>
+            <button class="qty-btn" data-action="inc" data-id="${id}" aria-label="Increase quantity of ${name}"
+                    ${qty >= MAX_QTY ? 'disabled' : ''}>+</button>
+          </div>
+          <button class="text-btn" data-action="remove" data-id="${id}" aria-label="Remove ${name} from basket">Remove</button>
+        </div>
+      </div>`;
+  }).join('') || '<div class="empty-cart">Your basket is empty.<br>Add some services to get started.</div>';
+  $('subtotal').textContent = `Ksh ${fmt(subtotal)}`;
+}
+
+// Re-render the basket without losing keyboard focus
+function refreshCart() {
+  const el = document.activeElement;
+  const inside = $('cartItems').contains(el);
+  const { action, id } = inside ? el.dataset : {};
+  updateCartUI();
+  if (!inside) return;
+  const next = $('cartItems').querySelector(`[data-action="${action}"][data-id="${id}"]:not(:disabled)`);
+  (next || $('closeCartBtn')).focus();
+}
+
+function addToCart(id, btn) {
+  const full = cart[id] >= MAX_QTY;
+  if (!full) cart[id] = (cart[id] || 0) + 1;
+  updateCartUI();
+  btn.textContent = full ? `Limit of ${MAX_QTY} reached` : 'Added ✓';
+  $('resultStatus').textContent = btn.textContent;
+  clearTimeout(btn.timer);
+  btn.timer = setTimeout(() => btn.textContent = 'Add to Basket', 1200);
+}
+function changeQty(id, delta) {
+  if (!cart[id]) return;
+  cart[id] = Math.min(MAX_QTY, cart[id] + delta);
+  if (cart[id] <= 0) delete cart[id];
+  refreshCart();
+}
+
+function checkoutWhatsApp() {
+  if (!Object.keys(cart).length) return;
+  let total = 0;
+  const lines = Object.entries(cart).map(([id, qty]) => {
+    const p = findProduct(id);
+    total += p.price * qty;
+    return `• ${p.name}\n  Qty: ${qty} × Ksh ${fmt(p.price)} = Ksh ${fmt(p.price * qty)}`;
+  });
+  const notes = $('orderNotes').value.trim();
+  const message =
+    `Hello ${CONFIG.storeName}!\n\nI would like to place the following order:\n\n` +
+    `${lines.join('\n\n')}\n\n────────────────\n*Subtotal: Ksh ${fmt(total)}*\n\n` +
+    (notes ? `Project notes:\n${notes}\n\n` : '') +
+    `Please confirm availability and next steps. Thank you!`;
+  const url = `https://wa.me/${CONFIG.phone}?text=${encodeURIComponent(message)}`;
+  const win = window.open(url, '_blank');
+  if (win) win.opener = null;
+  else window.location.href = url; // popup blocked
+}
+
+let lastFocused = null;
+function setCart(open) {
+  if (open) lastFocused = document.activeElement;
+  $('cartOverlay').classList.toggle('open', open);
+  $('cartPanel').classList.toggle('open', open);
+  $('cartPanel').inert = !open;
+  document.querySelectorAll('header, main, footer').forEach(el => el.inert = open);
+  document.body.style.overflow = open ? 'hidden' : '';
+  if (open) $('closeCartBtn').focus();
+  else if (lastFocused) lastFocused.focus();
+}
+
+[...new Set(products.map(p => p.category))].forEach(c => $('categoryFilter').add(new Option(c, c)));
+
+let searchTimer;
+$('searchInput').addEventListener('input', () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(filterProducts, 150);
+});
+$('categoryFilter').addEventListener('change', filterProducts);
+$('priceFilter').addEventListener('change', filterProducts);
+$('openCartBtn').addEventListener('click', () => setCart(true));
+$('closeCartBtn').addEventListener('click', () => setCart(false));
+$('cartOverlay').addEventListener('click', () => setCart(false));
+$('checkoutBtn').addEventListener('click', checkoutWhatsApp);
+$('clearBtn').addEventListener('click', () => {
+  if (!confirm('Remove everything from your basket?')) return;
+  cart = {};
+  $('orderNotes').value = '';
+  store.set(CONFIG.notesKey, '');
+  updateCartUI();
+  $('closeCartBtn').focus();
+});
+$('orderNotes').value = store.get(CONFIG.notesKey) || '';
+$('orderNotes').addEventListener('input', e => store.set(CONFIG.notesKey, e.target.value));
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && $('cartPanel').classList.contains('open')) setCart(false);
+});
+document.addEventListener('click', e => {
+  const btn = e.target.closest('[data-action]');
+  if (!btn) return;
+  const id = Number(btn.dataset.id);
+  if (btn.dataset.action === 'add') addToCart(id, btn);
+  else if (btn.dataset.action === 'inc') changeQty(id, 1);
+  else if (btn.dataset.action === 'dec') changeQty(id, -1);
+  else { delete cart[id]; refreshCart(); }
+});
+
+$('year').textContent = new Date().getFullYear();
+renderProducts();
+updateCartUI();
+</script>
+</body>
+</html>
